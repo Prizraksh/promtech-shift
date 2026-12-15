@@ -1,0 +1,40 @@
+[
+  {
+    "step": 1,
+    "action": "Разбор",
+    "request": "Разберись по PUMP-99 и оформи заявку.",
+    "candidates": [
+      "pump-99"
+    ],
+    "write": true
+  },
+  {
+    "step": 2,
+    "action": "Модель",
+    "features": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "choice": "status"
+  },
+  {
+    "step": 3,
+    "action": "MCP/status",
+    "arguments": {
+      "code": "pump-99"
+    },
+    "result": {
+      "error": "Код не найден в data/equipment_registry.json"
+    }
+  },
+  {
+    "step": 4,
+    "action": "Итог",
+    "decision": "Код не найден в data/equipment_registry.json"
+  }
+]
