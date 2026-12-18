@@ -10,17 +10,35 @@
   },
   {
     "step": 2,
-    "action": "Модель",
-    "features": [
-      1,
-      0,
-      0,
-      0,
-      0,
-      1,
-      0
+    "action": "LLM",
+    "observations": {
+      "facts": [],
+      "restriction": "",
+      "feedback": [],
+      "registration_requested": true,
+      "remaining_checks": [
+        "status",
+        "history"
+      ]
+    },
+    "model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "backend": "mlx",
+    "raw": "status",
+    "choice": "status",
+    "usage": {
+      "input": 223,
+      "output_text": 1
+    },
+    "available": [
+      "status",
+      "history",
+      "finish"
     ],
-    "choice": "status"
+    "logits": {
+      "status": 29.453125,
+      "history": 18.328125,
+      "finish": 24.625
+    }
   },
   {
     "step": 3,
@@ -41,17 +59,34 @@
   },
   {
     "step": 4,
-    "action": "Модель",
-    "features": [
-      1,
-      1,
-      0,
-      0,
-      0,
-      1,
-      0
+    "action": "LLM",
+    "observations": {
+      "facts": [
+        "НМ-205 • Насос мембранный, участок водоподготовки. Статус на 2026-09-15 — **в работе**. Последнее ТО — 2023-03-15. [data/equipment_status.json]"
+      ],
+      "restriction": "",
+      "feedback": [],
+      "registration_requested": true,
+      "remaining_checks": [
+        "history"
+      ]
+    },
+    "model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "backend": "mlx",
+    "raw": "history",
+    "choice": "history",
+    "usage": {
+      "input": 290,
+      "output_text": 1
+    },
+    "available": [
+      "history",
+      "finish"
     ],
-    "choice": "history"
+    "logits": {
+      "history": 27.21875,
+      "finish": 22.796875
+    }
   },
   {
     "step": 5,
@@ -83,17 +118,32 @@
   },
   {
     "step": 6,
-    "action": "Модель",
-    "features": [
-      1,
-      1,
-      1,
-      0,
-      0,
-      1,
-      1
+    "action": "LLM",
+    "observations": {
+      "facts": [
+        "НМ-205 • Насос мембранный, участок водоподготовки. Статус на 2026-09-15 — **в работе**. Последнее ТО — 2023-03-15. [data/equipment_status.json]",
+        "INC-2026-001 (2026-09-15) — Серьёзность: средняя Описание: Неисправность реле давления насоса НМ-205, насос отключился автоматически. Устранение: Заменена неисправная плата реле, проведена калибровка насоса.",
+        "CARD-НМ-205 (2023-03-15) — Статус: на ТО"
+      ],
+      "restriction": "Статусы расходятся. Мастеру нужно сверить карточку с оперативным учётом.",
+      "feedback": [],
+      "registration_requested": true,
+      "remaining_checks": []
+    },
+    "model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "backend": "mlx",
+    "raw": "finish",
+    "choice": "finish",
+    "usage": {
+      "input": 432,
+      "output_text": 1
+    },
+    "available": [
+      "finish"
     ],
-    "choice": "finish"
+    "logits": {
+      "finish": 23.953125
+    }
   },
   {
     "step": 7,

@@ -34,6 +34,16 @@ async def main():
                 assert expected in sheet, tag
                 trace = json.loads((p/"trace.json").read_text(encoding="utf8"))
                 steps = [e["action"] for e in trace]
+                if tag in ("A", "B", "D", "G", "H", "cancel", "service", "read", "dot", "missing"):
+                    calls = [e for e in trace if e["action"] == "LLM"]
+                    assert calls and all(e["model"] and e["raw"] for e in calls), tag
+                    for call in calls:
+                        if call["logits"]:
+                            assert max(call["logits"], key=call["logits"].get) == call["choice"]
+                    assert "Ошибка LLM" not in steps and "лимит" not in sheet, tag
+                    if tag in ("A", "H"):
+                        assert len(calls) >= 3 and calls[-1]["observations"]["facts"]
+                        assert calls[-1]["choice"] == ("confirm" if tag == "H" else "finish")
                 assert ("MCP/register" in steps) == (tag == "H")
                 assert ("Подтверждение" in steps) == (tag in ("H", "cancel"))
                 assert (p/"refusal.json").exists() == (tag != "H")

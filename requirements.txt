@@ -1,2 +1,5 @@
 mcp==1.30.0
 scikit-learn==1.10.0
+httpx==0.29.0
+python-dotenv==1.2.4
+mlx-lm==0.32.2; sys_platform == "darwin" and platform_machine == "arm64"

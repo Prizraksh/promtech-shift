@@ -10,17 +10,35 @@
   },
   {
     "step": 2,
-    "action": "Модель",
-    "features": [
-      1,
-      0,
-      0,
-      0,
-      0,
-      1,
-      0
+    "action": "LLM",
+    "observations": {
+      "facts": [],
+      "restriction": "",
+      "feedback": [],
+      "registration_requested": true,
+      "remaining_checks": [
+        "status",
+        "history"
+      ]
+    },
+    "model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "backend": "mlx",
+    "raw": "status",
+    "choice": "status",
+    "usage": {
+      "input": 218,
+      "output_text": 1
+    },
+    "available": [
+      "status",
+      "history",
+      "finish"
     ],
-    "choice": "status"
+    "logits": {
+      "status": 28.578125,
+      "history": 17.46875,
+      "finish": 24.453125
+    }
   },
   {
     "step": 3,

@@ -10,17 +10,35 @@
   },
   {
     "step": 2,
-    "action": "Модель",
-    "features": [
-      1,
-      0,
-      0,
-      0,
-      0,
-      1,
-      0
+    "action": "LLM",
+    "observations": {
+      "facts": [],
+      "restriction": "",
+      "feedback": [],
+      "registration_requested": true,
+      "remaining_checks": [
+        "status",
+        "history"
+      ]
+    },
+    "model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "backend": "mlx",
+    "raw": "status",
+    "choice": "status",
+    "usage": {
+      "input": 234,
+      "output_text": 1
+    },
+    "available": [
+      "status",
+      "history",
+      "finish"
     ],
-    "choice": "status"
+    "logits": {
+      "status": 27.84375,
+      "history": 20.515625,
+      "finish": 24.328125
+    }
   },
   {
     "step": 3,
@@ -40,17 +58,34 @@
   },
   {
     "step": 4,
-    "action": "Модель",
-    "features": [
-      1,
-      1,
-      0,
-      0,
-      0,
-      1,
-      0
+    "action": "LLM",
+    "observations": {
+      "facts": [
+        "КМ-101 • Конвейер магистральный, цех розлива. Статус на 2026-09-15 — **в работе**. Последнее ТО — 2022-10-01. [data/equipment_status.json]"
+      ],
+      "restriction": "",
+      "feedback": [],
+      "registration_requested": true,
+      "remaining_checks": [
+        "history"
+      ]
+    },
+    "model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "backend": "mlx",
+    "raw": "history",
+    "choice": "history",
+    "usage": {
+      "input": 301,
+      "output_text": 1
+    },
+    "available": [
+      "history",
+      "finish"
     ],
-    "choice": "history"
+    "logits": {
+      "history": 26.125,
+      "finish": 22.046875
+    }
   },
   {
     "step": 5,
@@ -71,17 +106,34 @@
   },
   {
     "step": 6,
-    "action": "Модель",
-    "features": [
-      1,
-      1,
-      1,
-      0,
-      0,
-      1,
-      0
+    "action": "LLM",
+    "observations": {
+      "facts": [
+        "КМ-101 • Конвейер магистральный, цех розлива. Статус на 2026-09-15 — **в работе**. Последнее ТО — 2022-10-01. [data/equipment_status.json]",
+        "CARD-КМ-101 (2022-10-01) — Статус: в работе",
+        "В data/corpus не найдено записей журнала для КМ-101."
+      ],
+      "restriction": "",
+      "feedback": [],
+      "registration_requested": true,
+      "remaining_checks": []
+    },
+    "model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "backend": "mlx",
+    "raw": "confirm",
+    "choice": "confirm",
+    "usage": {
+      "input": 351,
+      "output_text": 1
+    },
+    "available": [
+      "confirm",
+      "finish"
     ],
-    "choice": "confirm"
+    "logits": {
+      "confirm": 27.96875,
+      "finish": 22.140625
+    }
   },
   {
     "step": 7,
@@ -96,12 +148,12 @@
     "action": "MCP/register",
     "arguments": {
       "code": "КМ-101",
-      "number": "9601f9cce90547a8b3376145dd074623",
+      "number": "5a45af9ecfbe4d0f9e0a5c1dca8ab820",
       "subject": "Диагностика КМ-101 по обращению мастера",
       "confirmed": true
     },
     "result": {
-      "number": "9601f9cce90547a8b3376145dd074623",
+      "number": "5a45af9ecfbe4d0f9e0a5c1dca8ab820",
       "code": "КМ-101",
       "subject": "Диагностика КМ-101 по обращению мастера",
       "state": "зарегистрирована"
@@ -110,6 +162,6 @@
   {
     "step": 9,
     "action": "Итог",
-    "decision": "Зарегистрирована заявка № 9601f9cce90547a8b3376145dd074623"
+    "decision": "Зарегистрирована заявка № 5a45af9ecfbe4d0f9e0a5c1dca8ab820"
   }
 ]

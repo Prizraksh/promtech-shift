@@ -7,7 +7,8 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
-from model import policy, retrieve
+from model import retrieve
+from planner import decide
 
 ROOT = Path(__file__).resolve().parent
 
@@ -60,10 +61,42 @@ async def run(session, question, ask=input, base=ROOT / "outbox", demo=False):
         state = None
         history = rules = False
         block = ""
+        cards = []
+        feedback = []
         for _ in range(6):
-            features = list(map(int, [bool(code), bool(state), history, needs, rules, write, bool(block)]))
-            action = str(policy.predict([features])[0])
-            log("Модель", features=features, choice=action)
+            if history and state:
+                if not cards:
+                    if "Нет карточки" not in block:
+                        block = (block + " Нет карточки для сверки. Передайте запрос мастеру.").strip()
+                elif state.get("conflict_with_docs") or any(
+                        "Статус: " + state["status"] not in c["text"].splitlines() for c in cards):
+                    if "Статусы расходятся" not in block:
+                        block = (block + " Статусы расходятся. Мастеру нужно сверить карточку с оперативным учётом.").strip()
+            available = []
+            if code and not state:
+                available.append("status")
+            if code and not history:
+                available.append("history")
+            if needs and not rules and (state or not code):
+                available.append("rules")
+            pending = available.copy()
+            if not pending and write and state and history and not block:
+                available.append("confirm")
+            available.append("finish")
+            observations = dict(facts=facts, restriction=block, feedback=feedback,
+                                registration_requested=write, remaining_checks=pending)
+            try:
+                reply = decide(question, observations, available)
+            except Exception as exc:
+                log("Ошибка LLM", kind=type(exc).__name__)
+                return "Нет ответа LLM. Проверьте установку модели и LLM_BACKEND."
+            action = reply["choice"]
+            log("LLM", observations=json.loads(json.dumps(observations)), **reply)
+            print(f'      {reply["model"]} → {action}')
+            if action not in available or (action == "finish" and pending):
+                feedback.append(f"Rejected {action[:30]}. Choose one of {pending or available}.")
+                log("Отклонено", reason=feedback[-1])
+                continue
             if action == "status" and code and not state:
                 state = await call("status", code=code)
                 if "error" in state:
@@ -73,7 +106,7 @@ async def run(session, question, ask=input, base=ROOT / "outbox", demo=False):
                              f'Последнее ТО — {state["last_service"]}. [data/equipment_status.json]')
                 if state["status"] != "в работе":
                     block = "Оборудование не в работе. Согласуйте необходимость новой заявки с мастером."
-            elif action == "history" and state and not history:
+            elif action == "history" and code and not history:
                 hits = retrieve(code + " карточка журнал инцидентов", code)
                 log("RAG/история", result=hits)
                 history = True
@@ -84,11 +117,6 @@ async def run(session, question, ask=input, base=ROOT / "outbox", demo=False):
                     facts.append(f'{h["source"]} ({h["date"]}) — ' + " ".join(lines))
                 if not any(h["source"].startswith("INC") for h in hits):
                     facts.append(f"В data/corpus не найдено записей журнала для {code}.")
-                if not cards:
-                    block = "Нет карточки для сверки. Передайте запрос мастеру."
-                elif state.get("conflict_with_docs") or any(
-                        "Статус: " + state["status"] not in c["text"].splitlines() for c in cards):
-                    block = (block + " Статусы расходятся. Мастеру нужно сверить карточку с оперативным учётом.").strip()
             elif action == "rules" and not rules:
                 rules = True
                 pump = "насос" in (state["name"].lower() if state else q)

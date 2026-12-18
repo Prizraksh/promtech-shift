@@ -1,25 +1,7 @@
-"""Локальная модель выбора действия и индекс фрагментов."""
+"""Поисковый индекс фрагментов учебного корпуса."""
 import json
 from pathlib import Path
-from sklearn.tree import DecisionTreeClassifier
 from sklearn.feature_extraction.text import TfidfVectorizer
-
-# Примеры состояний: объект, статус прочитан, карточка/журнал проверены,
-# нужен норматив, норматив проверен, нужна запись, есть препятствие.
-examples = {
-    "status": ["1000000", "1001010", "1001000", "1000010"],
-    "history": ["1100000", "1101010", "1101000", "1100010", "1101011"],
-    "rules": ["1111010", "1111011", "1111000", "0001000", "1111001"],
-    "confirm": ["1110010", "1111110"],
-    "finish": ["1110000", "1111100", "1111111", "1110011", "0001100",
-               "1111101", "1110001", "0001101", "0000000"]
-}
-X, y = [], []
-for action, rows in examples.items():
-    for row in rows:
-        X.append(list(map(int, row)))
-        y.append(action)
-policy = DecisionTreeClassifier(random_state=7).fit(X, y)
 
 chunks = []
 for path in sorted(Path(__file__).with_name("data").joinpath("corpus").glob("*.json")):
@@ -37,7 +19,7 @@ def retrieve(query, code=None):
     for i in scores.argsort()[::-1]:
         c = chunks[i]
         if code:
-            if code not in c["codes"]:
+            if code.casefold() not in {x.casefold() for x in c["codes"]}:
                 continue
         elif (c["codes"] or "насос" not in c["title"].lower()
               or "критич" not in c["text"].lower() or "срок устранения" not in c["text"].lower()):
